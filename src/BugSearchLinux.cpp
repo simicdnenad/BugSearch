@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <time.h>
 #include <vector>
+#include "Error_Codes.h"
 using namespace landscape;
 typedef CBug<string, CONTAINER<string>::iterator, CONTAINER> CBugT;
 
@@ -18,13 +19,13 @@ typedef CBug<string, CONTAINER<string>::iterator, CONTAINER> CBugT;
  * @param rsLandscapeFile	reference to string that consist path of Landscape file
  * @return int (-1 is false, >=0 numbers of Bug patterns found)
  */
-std::pair<int, CBugT::EFileOpenErrors > processData(string& rsBugFile, string& rsLandscapeFile) {
+std::pair<int, EFileOpenErrors > processData(string& rsBugFile, string& rsLandscapeFile) {
 	unsigned int NumOfLines = 0;
-	std::pair<int, CBugT::EFileOpenErrors > retVal( 0, CBugT::EFileOpenErrors::ALL_SUCCESSFULL );
+	std::pair<int, EFileOpenErrors > retVal( 0, EFileOpenErrors::ALL_SUCCESSFULL );
 #ifndef MULTI_THREAD
 	CBug<string, CONTAINER<string>::iterator, CONTAINER> bubica(rsBugFile);
 
-	if (bubica.OnInit(rsBugFile, rsLandscapeFile) == CBug<string, CONTAINER<string>::iterator, CONTAINER>::EFileOpenErrors::ALL_SUCCESSFULL) {
+	if (bubica.OnInit(rsBugFile, rsLandscapeFile) == EFileOpenErrors::ALL_SUCCESSFULL) {
 		cout << "Input files are correctly opened and loaded in memory." << '\n';
 	}
 	else
@@ -34,15 +35,15 @@ std::pair<int, CBugT::EFileOpenErrors > processData(string& rsBugFile, string& r
 	bubica.NumOfBugs();
 	cout << "Number of found bugs:" << (NumOfLines = bubica.GetNumOfBugs()) << '\n';
 #else
-	CBugT::EFileOpenErrors eFileOpen;
+	EFileOpenErrors eFileOpen;
 	vector<string> vBugFilesPaths = { rsBugFile };
 	vector<string>::iterator iBugFilesPaths = vBugFilesPaths.begin();
-	if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, rsLandscapeFile)) != CBugT::EFileOpenErrors::ALL_SUCCESSFULL) {
+	if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, rsLandscapeFile)) != EFileOpenErrors::ALL_SUCCESSFULL) {
 		cout << CBugT::mapFileErrors.at(eFileOpen);
-		if (eFileOpen == CBugT::EFileOpenErrors::LANDSCAPE_FAIL || eFileOpen == CBugT::EFileOpenErrors::LANDSCAPE_FILE_EMPTY) {
+		if (eFileOpen == EFileOpenErrors::LANDSCAPE_FAIL || eFileOpen == EFileOpenErrors::LANDSCAPE_FILE_EMPTY) {
 			cout << rsLandscapeFile << endl;
 		}
-		else if (eFileOpen == CBugT::EFileOpenErrors::BUG_FAIL || eFileOpen == CBugT::EFileOpenErrors::BUG_FILE_EMPTY)
+		else if (eFileOpen == EFileOpenErrors::BUG_FAIL || eFileOpen == EFileOpenErrors::BUG_FILE_EMPTY)
 			cout << rsBugFile << endl;
 		else
 			cout << endl;
@@ -144,7 +145,7 @@ int processData(po::variables_map& vm, vector<string>& vBugFilesPaths) {
 			(*iBugFilesPaths).rfind('.') - (*iBugFilesPaths).rfind(DIR_SEPARATOR) - 1);
 		CBug<string, CONTAINER<string>::iterator, CONTAINER> bubica(sFileName);
 
-		if (bubica.OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>()) == CBug<string, CONTAINER<string>::iterator, CONTAINER>::EFileOpenErrors::ALL_SUCCESSFULL) {
+		if (bubica.OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>()) == EFileOpenErrors::ALL_SUCCESSFULL) {
 			cout << "Input files are correctly opened and loaded in memory." << '\n';
 		}
 		else
@@ -157,14 +158,14 @@ int processData(po::variables_map& vm, vector<string>& vBugFilesPaths) {
 	}
 #else
 	while (iBugFilesPaths != vBugFilesPaths.end()) {
-		CBugT::EFileOpenErrors eFileOpen;
-		if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>())) != CBugT::EFileOpenErrors::ALL_SUCCESSFULL) {
+		EFileOpenErrors eFileOpen;
+		if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>())) != EFileOpenErrors::ALL_SUCCESSFULL) {
 			cout << CBugT::mapFileErrors.at(eFileOpen);
-			if (eFileOpen == CBugT::EFileOpenErrors::LANDSCAPE_FAIL) {
+			if (eFileOpen == EFileOpenErrors::LANDSCAPE_FAIL) {
 				cout << vm["landscape_file"].as<std::string>() << endl;
 				return -1;
 			}
-			else if (eFileOpen == CBugT::EFileOpenErrors::BUG_FAIL)
+			else if (eFileOpen == EFileOpenErrors::BUG_FAIL)
 				cout << *iBugFilesPaths << endl;
 			else
 				cout << endl;

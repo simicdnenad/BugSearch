@@ -3,6 +3,7 @@ set(BINARY ${CMAKE_PROJECT_NAME}_tst)
 file(GLOB_RECURSE TEST_SOURCES LIST_DIRECTORIES false *.h *.cpp)
 
 set(SOURCES ${TEST_SOURCES})
+INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}/common)
 
 if (UNIX)
 set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -fprofile-arcs -ftest-coverage")

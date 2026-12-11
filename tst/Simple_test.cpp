@@ -1,6 +1,7 @@
 #define SIMPLE_LOG
 #include "gtest/gtest.h"
 #include "../include/Bug.h"
+#include "../common/Error_Codes.h"
 using namespace landscape;
 typedef CBug<string, CONTAINER<string>::iterator, CONTAINER> CBugT;
 
@@ -26,12 +27,12 @@ TEST_F( CBugTest, TestFileInput )
 	vBugTestFilesPaths.push_back( "../BugSearch/test_patterns/bug2.nfo" );
 	auto iBugTestFilesPaths = vBugTestFilesPaths.begin();
 
-	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , CBugT::EFileOpenErrors::ALL_SUCCESSFULL );
-	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape1.nfo") , CBugT::EFileOpenErrors::LANDSCAPE_FAIL );
+	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , EFileOpenErrors::ALL_SUCCESSFULL );
+	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape1.nfo") , EFileOpenErrors::LANDSCAPE_FAIL );
 	iBugTestFilesPaths++;
-	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , CBugT::EFileOpenErrors::BUG_FAIL );
+	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , EFileOpenErrors::BUG_FAIL );
 	iBugTestFilesPaths++;
-	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , CBugT::EFileOpenErrors::BUG_FAIL );
+	EXPECT_EQ( up_BugTest->OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , EFileOpenErrors::BUG_FAIL );
 
 }
 
@@ -47,7 +48,7 @@ TEST( BugTest, TestNumOfBugs )
 		string sFileName = (*iBugTestFilesPaths).substr((*iBugTestFilesPaths).rfind(DIR_SEPARATOR) + 1,
 						   (*iBugTestFilesPaths).rfind('.') - (*iBugTestFilesPaths).rfind(DIR_SEPARATOR) - 1);
 		CBugT Bug(sFileName);
-		ASSERT_EQ( Bug.OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , CBugT::EFileOpenErrors::ALL_SUCCESSFULL );
+		ASSERT_EQ( Bug.OnInit(iBugTestFilesPaths,"../BugSearch/test_patterns/landscape.nfo") , EFileOpenErrors::ALL_SUCCESSFULL );
 		Bug.NumOfBugs( 0 );
 
 		if ( sFileName.compare("spiderman_2") == 0  )

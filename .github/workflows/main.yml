@@ -42,7 +42,7 @@ jobs:
     - name: Install libclang
       run: |
          sudo apt-get update
-         sudo apt-get install -y libclang1
+         sudo apt-get install -y libclang1-21
 
     - name: Install Doxygen
       run: |

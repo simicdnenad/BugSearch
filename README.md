@@ -17,6 +17,8 @@ Small application which is searching throught "/test_patterns/landscape.nfo" fil
 │   ├── SocketClassClient.cpp
 │   └── SocketClassClient.h
 ├── CMakeLists.txt
+├── common
+│   └── Error_Codes.h
 ├── include
 │   ├── Bug.h
 │   ├── Bug_impl.hpp

@@ -28,6 +28,7 @@
 #include <thread>
 #include <mutex>
 #include <memory>								// added for smart pointers usage
+#include "Error_Codes.h"
 ////////////////////////////
 #include <algorithm>
 #include <time.h>
@@ -68,14 +69,6 @@ namespace landscape {
 	public:
 		CBug(string sBugName);
 		virtual ~CBug();
-		enum class EFileOpenErrors :uint8_t {
-			ALL_SUCCESSFULL = 0x00U,
-			DEBUG_FAIL = 0x01U,
-			LANDSCAPE_FAIL = 0x02U,
-			BUG_FAIL = 0x03U,
-			LANDSCAPE_FILE_EMPTY = 0x04U,
-			BUG_FILE_EMPTY = 0x05U,
-		};
 		static const map<EFileOpenErrors, string> mapFileErrors;
 		const string& GetBugName () const { return m_sBugName; }
 #ifdef MULTI_THREAD

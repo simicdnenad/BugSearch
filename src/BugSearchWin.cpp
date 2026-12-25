@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <time.h>
 #include <vector>
+#include "Error_Codes.h"
 using namespace std;
 using namespace landscape;
 typedef CBug<string, CONTAINER<string>::iterator, CONTAINER> CBugT;
@@ -53,7 +54,7 @@ int main_app(int ac, char** av)
 				(*iBugFilesPaths).rfind('.') - (*iBugFilesPaths).rfind(DIR_SEPARATOR) - 1);
 			CBugT bubica(sFileName);
 
-			if (bubica.OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>()) == CBugT::EFileOpenErrors::ALL_SUCCESSFULL)
+			if (bubica.OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>()) == EFileOpenErrors::ALL_SUCCESSFULL)
 			{
 				cout << "Input files are correctly opened and loaded in memory." << '\n';
 			}
@@ -68,18 +69,18 @@ int main_app(int ac, char** av)
 #else
 		while (iBugFilesPaths != vBugFilesPaths.end())
 		{
-			CBugT::EFileOpenErrors eFileOpen;
-			if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>())) != CBugT::EFileOpenErrors::ALL_SUCCESSFULL)
+			EFileOpenErrors eFileOpen;
+			if ((eFileOpen = CBugT::OnInit(iBugFilesPaths, vm["landscape_file"].as<std::string>())) != EFileOpenErrors::ALL_SUCCESSFULL)
 			{
 				cout << CBugT::mapFileErrors.at(eFileOpen);
-				if (eFileOpen == CBugT::EFileOpenErrors::LANDSCAPE_FAIL)
+				if (eFileOpen == EFileOpenErrors::LANDSCAPE_FAIL)
 				{
 					cout << vm["landscape_file"].as<std::string>() << endl;
 					return -1;
 				}
-				else if (eFileOpen == CBugT::EFileOpenErrors::BUG_FAIL)
+				else if (eFileOpen == EFileOpenErrors::BUG_FAIL)
 					cout << *iBugFilesPaths << endl;
-				else if (eFileOpen == CBugT::EFileOpenErrors::DEBUG_FAIL)
+				else if (eFileOpen == EFileOpenErrors::DEBUG_FAIL)
 					cout << CBugT::s_strDebugFileName << endl;
 				else
 					cout << endl;

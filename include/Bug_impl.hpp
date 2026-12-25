@@ -1,4 +1,5 @@
 #pragma once
+#include "Error_Codes.h"
 namespace landscape
 {
 	/**
@@ -65,7 +66,7 @@ namespace landscape
 	 * \brief Hash map of file handling errors and their explanations.
 	 */
 	template <class Data, class iData, template<typename _Tp, typename _Alloc = std::allocator<_Tp> > class Container >
-	const map<typename CBug<Data, iData, Container>::EFileOpenErrors, string> CBug<Data, iData, Container>::mapFileErrors = {
+	const map<EFileOpenErrors, string> CBug<Data, iData, Container>::mapFileErrors = {
 		{EFileOpenErrors::ALL_SUCCESSFULL, "Every file opened successfully."},
 		{EFileOpenErrors::DEBUG_FAIL, "Failed to open Debug file:"},
 		{EFileOpenErrors::LANDSCAPE_FAIL, "Failed to open landscape file:"},
@@ -164,7 +165,7 @@ namespace landscape
 	 * @return bool status (success or false)
 	 */
 	template <class Data, class iData, template<typename _Tp, typename _Alloc = std::allocator<_Tp> > class Container >
-	typename CBug<Data, iData, Container>::EFileOpenErrors CBug<Data, iData, Container>::OnInit(std::vector<std::string>::iterator& iBugFile, const std::string& strLandFile)
+	EFileOpenErrors CBug<Data, iData, Container>::OnInit(std::vector<std::string>::iterator& iBugFile, const std::string& strLandFile)
 	{
 		ifstream infilebug(*iBugFile), infilelanscape(strLandFile);
 		Data oneline;
